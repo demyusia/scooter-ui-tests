@@ -6,7 +6,7 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.openqa.selenium.WebDriver;
 import ru.praktikum.services.qa.scooter.util.TestUtil;
-
+import io.qameta.allure.Step;
 
 public class MainPageTests {
 
@@ -14,6 +14,7 @@ public class MainPageTests {
     public FactoryDriver factoryDriver = new FactoryDriver();
 
     @Test
+    @Step("Click on logo scooter brings to mainpage of scooter")
     public void clickOnLogoScooterBringsToMainPageOfScooterTest() {
         WebDriver driver = factoryDriver.getDriver();
         MainPage mainPage = TestUtil.openMainPage(driver);
@@ -26,6 +27,7 @@ public class MainPageTests {
     }
 
     @Test
+    @Step("Click on logo yandex brings to mainpage of yandex")
     public void clickOnLogoYandexBringsToMainPageOfYandexTest() {
         WebDriver driver = factoryDriver.getDriver();
         MainPage mainPage = TestUtil.openMainPage(driver);

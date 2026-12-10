@@ -6,6 +6,7 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.openqa.selenium.WebDriver;
 import ru.praktikum.services.qa.scooter.util.TestUtil;
+import io.qameta.allure.Step;
 
 public class OrderStatusTests {
 
@@ -13,6 +14,7 @@ public class OrderStatusTests {
     public FactoryDriver factoryDriver = new FactoryDriver();
 
     @Test
+    @Step("Fill in incorrect order number shows statuspage with message")
     public void fillInIncorrectOrderNumberShowsStatusPageWithMessageTest () {
         WebDriver driver = factoryDriver.getDriver();
         MainPage mainPage = TestUtil.openMainPage(driver);

@@ -6,6 +6,7 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.openqa.selenium.WebDriver;
 import ru.praktikum.services.qa.scooter.util.TestUtil;
+import io.qameta.allure.Step;
 
 public class MakeOrderTests {
 
@@ -13,6 +14,7 @@ public class MakeOrderTests {
     public FactoryDriver factoryDriver = new FactoryDriver();
 
     @Test
+    @Step("Error text is displayed when incorrect data filled in order inputs")
     public void errorTextIsDisplayedWhenIncorrectDataFilledInOrderInputsTest() {
         WebDriver driver = factoryDriver.getDriver();
         MainPage mainPage = TestUtil.openMainPage(driver);

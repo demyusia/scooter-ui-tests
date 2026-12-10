@@ -7,6 +7,7 @@ import org.openqa.selenium.WebDriver;
 import ru.praktikum.services.qa.scooter.driver.FactoryDriver;
 import ru.praktikum.services.qa.scooter.pageobjects.MainPage;
 import ru.praktikum.services.qa.scooter.util.TestUtil;
+import io.qameta.allure.Step;
 
 import java.util.Arrays;
 import java.util.Collection;
@@ -42,15 +43,18 @@ public class AccordionCheckParametrizedTest {
     }
 
     @Test
+    @Step("Accordion check test")
     public void AccordionCheckTest() {
         WebDriver driver = factoryDriver.getDriver();
         MainPage mainPage = TestUtil.openMainPage(driver);
 
         String actualQuestion = mainPage.getAccordionQuestionText(elementNumber);
         Assert.assertEquals(question, actualQuestion);
+
         Assert.assertTrue(mainPage.isAccordionPanelIsVisible(elementNumber));
 
         String actualAnswer = mainPage.getAccordionAnswerPanelText(elementNumber);
         Assert.assertEquals(answer, actualAnswer);
     }
+
 }

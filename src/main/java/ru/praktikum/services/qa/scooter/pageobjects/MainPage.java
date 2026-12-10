@@ -1,5 +1,6 @@
 package ru.praktikum.services.qa.scooter.pageobjects;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -48,6 +49,7 @@ public class MainPage {
         driver.get("https://qa-scooter.praktikum-services.ru/");
     }
 
+    @Step("Get accordion question text")
     public String getAccordionQuestionText(String elementNumber) {
         String locator = String.format(accordionQuestionButton, elementNumber);
         WebElement button = driver.findElement(By.xpath(locator));
@@ -57,6 +59,7 @@ public class MainPage {
         return button.getText();
     }
 
+    @Step("Get accordion answer panel")
     public WebElement getAccordionAnswerPanel(String elementNumber) {
         String locator = String.format(accordionAnswerPanel, elementNumber);
         WebElement answer = driver.findElement(By.xpath(locator));
@@ -64,48 +67,57 @@ public class MainPage {
         return answer;
     }
 
+    @Step("Check is accordion panel is visible")
     public boolean isAccordionPanelIsVisible(String elementNumber) {
         WebElement answer = getAccordionAnswerPanel(elementNumber);
         return answer.isDisplayed();
     }
 
+    @Step("Get accordion answer panel text")
     public String getAccordionAnswerPanelText(String elementNumber) {
         WebElement answer = getAccordionAnswerPanel(elementNumber);
         return answer.getText();
     }
 
+    @Step("Go to orderpage from header")
     public OrderPage goToOrderPageFromHeader () {
         driver.findElement(goToOrderPageButtonUp).click();
         return new OrderPage(driver);
     }
 
+    @Step("Go to orderpage from bottom")
     public OrderPage goToOrderPageFromBottom() {
         WebElement orderButton = driver.findElement(goToOrderPageButtonDown);
-        ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", orderButton);
+        ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", orderButton);
         new WebDriverWait(driver, Duration.ofSeconds(15)).until(ExpectedConditions.visibilityOfElementLocated(goToOrderPageButtonDown));
         orderButton.click();
         return new OrderPage(driver);
     }
 
+    @Step("Check is mainpage scooter open")
     public boolean isMainPageScooterOpen() {
         new WebDriverWait(driver, Duration.ofSeconds(15)).until(ExpectedConditions.visibilityOfElementLocated(headerMainPage));
         return driver.findElement(headerMainPage).isDisplayed();
     }
 
+    @Step("Click on logo Yandex")
     public void clickOnLogoYandex () {
         driver.findElement(logoYandex).click();
     }
 
+    @Step("Click on status button")
     public void clickOnStatusButton() {
         driver.findElement(statusButton).click();
     }
 
+    @Step("Fill in order number")
     public void fillInOrderNumber (String orderNumb) {
         new WebDriverWait(driver,Duration.ofSeconds(15)).until(ExpectedConditions.visibilityOfElementLocated(orderNumberInput));
         driver.findElement(orderNumberInput).clear();
         driver.findElement(orderNumberInput).sendKeys(orderNumb);
     }
 
+    @Step("Click on Go button")
     public StatusPage clickOnGoButton() {
         driver.findElement(goButton).click();
         return new StatusPage(driver);

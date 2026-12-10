@@ -1,5 +1,6 @@
 package ru.praktikum.services.qa.scooter.pageobjects;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -17,6 +18,7 @@ public class StatusPage {
     //картинка Такого заказа нет
     private final By wrongOrderNumber = By.xpath(".//img[@alt='Not found']");
 
+    @Step("Check is img incorrect order number displayed")
     public boolean isImgIncorrectOrderNumberDisplayed() {
         new WebDriverWait(driver, Duration.ofSeconds(15)).until(ExpectedConditions.visibilityOfElementLocated(wrongOrderNumber));
         return driver.findElement(wrongOrderNumber).isDisplayed();

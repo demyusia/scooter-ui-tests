@@ -1,8 +1,10 @@
 package ru.praktikum.services.qa.scooter.pageobjects;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import java.time.format.DateTimeFormatter;
 
 import java.time.Duration;
 import java.time.LocalDate;
@@ -83,7 +85,7 @@ public class OrderPage {
     //сообщение об ошибке в номере телефона
     private final By wrongPhoneNumber = By.xpath(".//div[text()='Введите корректный номер']");
 
-
+    @Step("Fill in info about yourself with data")
     public void fillInInfoAboutYourselfWithData(String name, String surname, String address, String station, String phoneNumber) {
         driver.findElement(nameInput).clear();
         driver.findElement(nameInput).sendKeys(name);                           //заполнить имя
@@ -110,11 +112,12 @@ public class OrderPage {
         driver.findElement(nextButton).click();                                 //нажать кнопку Далее
     }
 
+    @Step("Fill in info about rent with data")
     public void fillInInfoAboutRentWithData(LocalDate date, String period, boolean blackScooter, boolean greyScooter, String comment) {
 
         new WebDriverWait(driver,Duration.ofSeconds(15)).until(ExpectedConditions.visibilityOfElementLocated(dateInput));
         driver.findElement(dateInput).clear();
-        driver.findElement(dateInput).sendKeys(date.toString());                // выбрать дату
+        driver.findElement(dateInput).sendKeys(date.format(DateTimeFormatter.ofPattern("dd.MM.yyyy")));;                // выбрать дату
         driver.findElement(dateInput).sendKeys(Keys.ESCAPE);
 
         WebElement dropDown = driver.findElement(periodOfRentInput);
@@ -139,40 +142,49 @@ public class OrderPage {
         new WebDriverWait(driver, Duration.ofSeconds(15)).until(ExpectedConditions.elementToBeClickable(yesOrderButton));
         driver.findElement(yesOrderButton).click();                             // клик Ок
     }
-
+    
+    @Step("Check is header order ok is displayed")
     public boolean isHeaderOrderOkIsDisplayed () {
         return driver.findElement(orderOk).getText().contains(textOrderOk);
     }
 
+    @Step("Go to previous page")
     public MainPage goToPreviousPage () {
         driver.navigate().back();
         return new MainPage(driver);
     }
 
+    @Step("Check is order page is visible")
     public boolean isOrderPageIsVisible() {
         return driver.findElement(nameInput).isDisplayed();
     }
 
+    @Step("Click on logo scooter")
     public void clickOnLogoScooter () {
         driver.findElement(lofoOfScooter).click();
     }
 
+    @Step("Check is message wrong name is displayed")
     public boolean isMessageWrongNameIsDisplayed() {
         return driver.findElement(wrongName).isDisplayed();
     }
 
+    @Step("Check is message wrong surname is displayed")
     public boolean isMessageWrongSurnameIsDisplayed() {
         return driver.findElement(wrongSurname).isDisplayed();
     }
 
+    @Step("Check is message wrong address is displayed")
     public boolean isMessageWrongAddressIsDisplayed() {
         return driver.findElement(wrongAddress).isDisplayed();
     }
 
+    @Step("Check is message wrong station is displayed")
     public boolean isMessageWrongStationIsDisplayed() {
         return driver.findElement(wrongStation).isDisplayed();
     }
 
+    @Step("Check is message wrong phone number is displayed")
     public boolean isMessageWrongPhoneNumberIsDisplayed() {
         return driver.findElement(wrongPhoneNumber).isDisplayed();
     }
