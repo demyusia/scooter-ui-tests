@@ -1,5 +1,5 @@
 # Автоматизация UI-тестирования: Яндекс.Самокат
-[![CI](https://github.com/demyusia/scooter-ui-tests/actions/workflows/ci.yml/badge.svg)](https://github.com/demyusia/scooter-ui-tests/actions/workflows/ci.yml)
+[![CI](https://github.com/demyusia/scooter-ui-tests/actions/workflows/ci.yml/badge.svg)](https://github.com/demyusia/scooter-ui-tests/actions/workflows/ci.yml) [![Allure Chrome](https://img.shields.io/badge/Allure%20Chrome-View-brightgreen)](https://demyusia.github.io/scooter-ui-tests/chrome/) [![Allure Firefox](https://img.shields.io/badge/Allure%20Firefox-View-brightgreen)](https://demyusia.github.io/scooter-ui-tests/firefox/)
 
 Репозиторий содержит фреймворк для автоматизированного тестирования пользовательского интерфейса (UI) учебного сервиса **Яндекс.Самокат** на базе Selenium WebDriver.
 
